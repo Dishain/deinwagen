@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DeinWagen - автоподбор в Германии с доставкой в Польшу и Чехию</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Crect%20width%3D%2224%22%20height%3D%2224%22%20rx%3D%225%22%20fill%3D%22%23F5A524%22/%3E%3Cg%20transform%3D%22translate%2812%2012.6%29%20scale%280.84%29%20translate%28-12%20-12.6%29%22%3E%3Cpath%20d%3D%22M3%2013.5%204.6%209A2%202%200%200%201%206.5%207.6h11A2%202%200%200%201%2019.4%209L21%2013.5M5%2018.5h2M17%2018.5h2M3%2013.5h18v3.5a1%201%200%200%201-1%201H4a1%201%200%200%201-1-1v-3.5Z%22%20fill%3D%22none%22%20stroke%3D%22%23221700%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Crect%20width%3D%2224%22%20height%3D%2224%22%20rx%3D%225%22%20fill%3D%22%23F5A524%22/%3E%3Cg%20transform%3D%22translate%2812%2012.6%29%20scale%280.84%29%20translate%28-12%20-12.6%29%22%3E%3Cpath%20d%3D%22M3%2013.5%204.6%209A2%202%200%200%201%206.5%207.6h11A2%202%200%200%201%2019.4%209L21%2013.5M5%2018.5h2M17%2018.5h2M3%2013.5h18v3.5a1%201%200%200%201-1%201H4a1%201%200%200%201-1-1v-3.5Z%22%20fill%3D%22none%22%20stroke%3D%22%23221700%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/g%3E%3C/svg%3E">
+<meta name="theme-color" content="#0B0B0E">
+<meta name="description" content="Подбираем и проверяем авто в Германии на месте. Покупаем только у частных лиц, без перекупов. Доставка в Польшу и Чехию - 500 €. Честный фото- и видеоотчёт до оплаты." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Hanken+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     DESIGN TOKENS  (ui-designer system)
+     ============================================================ */
+  :root{
+    --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:20px;
+    --s-6:24px; --s-7:32px; --s-8:40px; --s-9:48px; --s-10:64px;
+    --s-11:80px; --s-12:96px; --s-13:128px;
+
+    --bg:#0B0B0E;
+    --surface-1:#141418;
+    --surface-2:#1B1B21;
+    --surface-3:#22222A;
+    --border:rgba(255,255,255,0.08);
+    --border-hover:rgba(255,255,255,0.15);
+
+    --text:#F4F4F6;
+    --text-2:#A6A6AF;
+    --text-3:#71717C;
+
+    --accent:#F5A524;
+    --accent-strong:#FFB73D;
+    --accent-dim:rgba(245,165,36,0.12);
+    --accent-line:rgba(245,165,36,0.30);
+    --success:#46C98E;
+    --success-dim:rgba(70,201,142,0.12);
+
+    --t-xs:0.64rem; --t-sm:0.8rem; --t-base:1rem; --t-lg:1.25rem;
+    --t-xl:1.563rem; --t-2xl:1.953rem; --t-3xl:2.441rem;
+
+    --r-sm:8px; --r-md:12px; --r-lg:16px; --r-xl:22px; --r-full:9999px;
+
+    --shadow-card:0 24px 60px -20px rgba(0,0,0,0.65);
+    --ease-out:cubic-bezier(.16,1,.3,1);
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Hanken Grotesk',-apple-system,system-ui,sans-serif;
+    background:var(--bg);color:var(--text);line-height:1.5;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  ::selection{background:var(--accent);color:#221700}
+
+  /* atmosphere */
+  .bg-fx{position:fixed;inset:0;z-index:0;pointer-events:none}
+  .bg-fx .glow{position:absolute;top:-12%;right:-6%;width:62vw;height:62vw;max-width:900px;max-height:900px;
+    background:radial-gradient(circle at center,rgba(245,165,36,0.20),rgba(245,165,36,0.05) 40%,transparent 66%);filter:blur(8px)}
+  .bg-fx .glow-2{position:absolute;top:55%;left:-12%;width:50vw;height:50vw;max-width:680px;max-height:680px;
+    background:radial-gradient(circle at center,rgba(70,201,142,0.08),transparent 64%)}
+  .bg-fx .grid{position:absolute;inset:0;opacity:.5;
+    background-image:linear-gradient(90deg,rgba(255,255,255,0.022) 1px,transparent 1px);background-size:96px 100%;
+    -webkit-mask-image:linear-gradient(180deg,#000,transparent 45%);mask-image:linear-gradient(180deg,#000,transparent 45%)}
+  .grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.04;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+  .shell{position:relative;z-index:2;max-width:1280px;margin:0 auto;padding:0 var(--s-6)}
+
+  /* ============================================================
+     NAV
+     ============================================================ */
+  nav{display:flex;align-items:center;justify-content:space-between;height:72px;
+    position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    background:rgba(11,11,14,0.6);border-bottom:1px solid var(--border)}
+  .brand{display:flex;align-items:center;gap:var(--s-3);text-decoration:none;color:var(--text)}
+  .brand .mark{width:34px;height:34px;border-radius:var(--r-sm);display:grid;place-items:center;
+    background:linear-gradient(180deg,var(--accent-strong),var(--accent));box-shadow:0 6px 18px -6px rgba(245,165,36,0.7)}
+  .brand .mark svg{width:20px;height:20px}
+  .brand .word{font-family:'Archivo',sans-serif;font-weight:800;font-stretch:125%;
+    text-transform:uppercase;letter-spacing:0.04em;font-size:0.96rem}
+  .brand .word b{color:var(--accent)}
+  .nav-links{display:none;gap:var(--s-7);list-style:none}
+  .nav-links a{color:var(--text-2);text-decoration:none;font-size:var(--t-sm);font-weight:500;transition:color .2s var(--ease-out)}
+  .nav-links a:hover{color:var(--text)}
+  .nav-cta{display:flex;align-items:center;gap:var(--s-4)}
+  .nav-phone{display:none;color:var(--text);font-weight:600;font-size:var(--t-sm);text-decoration:none}
+  .nav-phone span{color:var(--text-3);font-weight:400;display:block;font-size:var(--t-xs);letter-spacing:.04em;text-transform:uppercase}
+
+  /* ============================================================
+     BUTTONS
+     ============================================================ */
+  .btn{height:48px;padding:0 var(--s-6);display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2);
+    border-radius:var(--r-md);border:1px solid transparent;font-family:'Hanken Grotesk',sans-serif;font-weight:600;font-size:var(--t-base);
+    cursor:pointer;text-decoration:none;white-space:nowrap;
+    transition:transform .2s var(--ease-out),box-shadow .2s var(--ease-out),background .2s var(--ease-out),border-color .2s var(--ease-out)}
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:linear-gradient(180deg,var(--accent-strong),var(--accent));color:#221700;box-shadow:0 10px 26px -10px rgba(245,165,36,0.8)}
+  .btn-primary:hover{box-shadow:0 16px 34px -10px rgba(245,165,36,0.95);transform:translateY(-2px)}
+  .btn-ghost{background:rgba(255,255,255,0.03);color:var(--text);border-color:var(--border)}
+  .btn-ghost:hover{border-color:var(--border-hover);background:rgba(255,255,255,0.06)}
+  .btn-sm{height:40px;padding:0 var(--s-5);font-size:var(--t-sm);border-radius:var(--r-sm)}
+  .btn-wa{background:#1FA855;color:#fff;box-shadow:0 10px 26px -10px rgba(31,168,85,0.8)}
+  .btn-wa:hover{background:#23bd60;transform:translateY(-2px)}
+
+  /* ============================================================
+     SECTION SCAFFOLD
+     ============================================================ */
+  .section{padding:var(--s-12) 0;position:relative}
+  .sec-head{max-width:640px;margin-bottom:var(--s-9)}
+  .sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
+  .eyebrow{display:inline-flex;align-items:center;gap:var(--s-2);height:32px;padding:0 var(--s-4) 0 var(--s-3);
+    background:var(--accent-dim);border:1px solid var(--accent-line);border-radius:var(--r-full);
+    font-size:var(--t-xs);font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-strong)}
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-dim)}
+  h2{font-family:'Archivo',sans-serif;font-weight:800;font-stretch:115%;font-size:clamp(2rem,4.4vw,3.1rem);
+    line-height:1.06;letter-spacing:-0.03em;margin:var(--s-5) 0 var(--s-4)}
+  h2 .hl{color:var(--accent)}
+  .lead{color:var(--text-2);font-size:var(--t-lg);line-height:1.6;max-width:54ch}
+
+  /* ============================================================
+     HERO
+     ============================================================ */
+  .hero{display:grid;grid-template-columns:1fr;gap:var(--s-10);padding:var(--s-10) 0 var(--s-12);align-items:center}
+  h1{font-family:'Archivo',sans-serif;font-weight:800;font-stretch:118%;font-size:clamp(2.5rem,6.4vw,4.5rem);
+    line-height:1.04;letter-spacing:-0.03em;margin:var(--s-5) 0 var(--s-5);max-width:14ch}
+  h1 .hl{color:var(--accent);position:relative;white-space:nowrap}
+  h1 .hl::after{content:"";position:absolute;left:0;right:0;bottom:0.08em;height:0.07em;background:var(--accent);opacity:.35;border-radius:2px}
+  .sub{font-size:clamp(var(--t-base),1.6vw,var(--t-lg));color:var(--text-2);max-width:48ch;line-height:1.6}
+  .sub b{color:var(--text);font-weight:600}
+  .actions{display:flex;flex-wrap:wrap;gap:var(--s-3);margin-top:var(--s-8)}
+  .reassure{display:flex;align-items:center;gap:var(--s-2);flex-wrap:wrap;margin-top:var(--s-5);color:var(--text-3);font-size:var(--t-sm)}
+  .reassure svg{width:16px;height:16px;color:var(--success);flex:none}
+  .reassure i{width:3px;height:3px;border-radius:50%;background:var(--text-3);margin:0 var(--s-2)}
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s-6) var(--s-7);margin-top:var(--s-10);
+    padding-top:var(--s-8);border-top:1px solid var(--border);max-width:520px}
+  .stat .num{font-family:'Archivo',sans-serif;font-weight:700;font-stretch:115%;font-size:var(--t-2xl);line-height:1;letter-spacing:-0.02em}
+  .stat .num em{color:var(--accent);font-style:normal}
+  .stat .lbl{margin-top:var(--s-2);color:var(--text-3);font-size:var(--t-sm)}
+
+  /* inspection card */
+  .visual{position:relative}
+  .car-ghost{position:absolute;left:50%;top:50%;transform:translate(-50%,-46%);width:120%;opacity:.10;color:var(--accent);z-index:0;pointer-events:none}
+  .report{position:relative;z-index:1;background:linear-gradient(180deg,var(--surface-2),var(--surface-1));
+    border:1px solid var(--border);border-radius:var(--r-xl);padding:var(--s-6);box-shadow:var(--shadow-card);max-width:440px;margin:0 auto}
+  .report::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;
+    background:linear-gradient(180deg,rgba(255,255,255,0.14),transparent 40%);
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+  .report-head{display:flex;align-items:center;justify-content:space-between;gap:var(--s-4)}
+  .report-head .title{font-size:var(--t-sm);color:var(--text-3);letter-spacing:.04em;text-transform:uppercase;font-weight:600}
+  .chip{display:inline-flex;align-items:center;gap:var(--s-2);height:26px;padding:0 var(--s-3);border-radius:var(--r-full);
+    background:var(--success-dim);color:var(--success);font-size:var(--t-xs);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+  .chip .pulse{width:7px;height:7px;border-radius:50%;background:var(--success);animation:pulse 2.4s var(--ease-out) infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(70,201,142,.5)}50%{box-shadow:0 0 0 5px rgba(70,201,142,0)}}
+  .car-row{display:flex;align-items:center;gap:var(--s-4);margin:var(--s-5) 0;padding:var(--s-4);
+    background:rgba(255,255,255,0.025);border:1px solid var(--border);border-radius:var(--r-md)}
+  .car-row .ic{width:48px;height:48px;flex:none;border-radius:var(--r-sm);display:grid;place-items:center;color:var(--accent);
+    background:var(--accent-dim);border:1px solid var(--accent-line)}
+  .car-row .ic svg{width:26px;height:26px}
+  .car-row .name{font-family:'Archivo',sans-serif;font-weight:700;font-size:var(--t-lg);letter-spacing:-0.01em}
+  .car-row .meta{color:var(--text-3);font-size:var(--t-sm);margin-top:2px}
+  .car-row .meta b{color:var(--text-2);font-weight:500}
+  .checks{list-style:none;display:flex;flex-direction:column;gap:var(--s-1)}
+  .checks li{display:flex;align-items:center;gap:var(--s-3);padding:var(--s-3) var(--s-2);border-bottom:1px solid var(--border);font-size:var(--t-sm);color:var(--text)}
+  .checks li:last-child{border-bottom:0}
+  .checks .tick{width:22px;height:22px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--success-dim);color:var(--success)}
+  .checks .tick svg{width:13px;height:13px}
+  .checks li span{margin-left:auto;color:var(--text-3);font-size:var(--t-xs)}
+  .score{display:flex;align-items:center;justify-content:space-between;margin-top:var(--s-5);padding:var(--s-4) var(--s-5);border-radius:var(--r-md);
+    background:linear-gradient(110deg,var(--accent-dim),rgba(245,165,36,0.02));border:1px solid var(--accent-line)}
+  .score .l{font-size:var(--t-sm);color:var(--text-2)}
+  .score .v{font-family:'Archivo',sans-serif;font-weight:800;font-stretch:115%;font-size:var(--t-xl);color:var(--accent-strong);letter-spacing:-0.02em}
+  .score .v small{color:var(--text-3);font-size:var(--t-sm);font-weight:500}
+  .float-badge{position:absolute;z-index:2;left:-12px;bottom:42px;display:flex;align-items:center;gap:var(--s-3);
+    padding:var(--s-3) var(--s-4);border-radius:var(--r-md);background:var(--surface-3);border:1px solid var(--border-hover);box-shadow:var(--shadow-card)}
+  .float-badge .av{width:34px;height:34px;border-radius:50%;flex:none;background:linear-gradient(135deg,#3a3a44,#22222a);display:grid;place-items:center;color:var(--text-2)}
+  .float-badge .av svg{width:18px;height:18px}
+  .float-badge .t{font-size:var(--t-sm);font-weight:600;line-height:1.2}
+  .float-badge .t small{display:block;color:var(--text-3);font-weight:400;font-size:var(--t-xs)}
+
+  /* ============================================================
+     PROCESS
+     ============================================================ */
+  .steps{display:grid;grid-template-columns:1fr;gap:var(--s-5)}
+  .step{position:relative;background:var(--surface-1);border:1px solid var(--border);border-radius:var(--r-lg);
+    padding:var(--s-6);transition:border-color .25s var(--ease-out),transform .25s var(--ease-out)}
+  .step:hover{border-color:var(--border-hover);transform:translateY(-3px)}
+  .step .n{font-family:'Archivo',sans-serif;font-weight:800;font-stretch:120%;font-size:var(--t-sm);color:var(--accent);letter-spacing:.08em}
+  .step .si{width:44px;height:44px;border-radius:var(--r-sm);display:grid;place-items:center;color:var(--accent);
+    background:var(--accent-dim);border:1px solid var(--accent-line);margin:var(--s-4) 0}
+  .step .si svg{width:24px;height:24px}
+  .step h3{font-size:var(--t-lg);font-weight:700;letter-spacing:-0.01em}
+  .step p{color:var(--text-2);font-size:var(--t-sm);margin-top:var(--s-2);line-height:1.55}
+
+  /* ============================================================
+     PRIVATE-ONLY DIFFERENTIATOR
+     ============================================================ */
+  .feature{position:relative;background:linear-gradient(180deg,var(--surface-2),var(--surface-1));
+    border:1px solid var(--border);border-radius:var(--r-xl);overflow:hidden;
+    padding:var(--s-10) var(--s-8);display:grid;grid-template-columns:1fr;gap:var(--s-9);align-items:center}
+  .feature::before{content:"";position:absolute;top:0;left:10%;right:10%;height:2px;
+    background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.6}
+  .feature .big{font-family:'Archivo',sans-serif;font-weight:800;font-stretch:112%;font-size:clamp(1.7rem,3.4vw,2.6rem);
+    line-height:1.1;letter-spacing:-0.03em}
+  .feature .big .hl{color:var(--accent)}
+  .feature .big + p{color:var(--text-2);margin-top:var(--s-5);font-size:var(--t-base);line-height:1.6;max-width:46ch}
+  .feature-points{display:grid;gap:var(--s-4)}
+  .fp{display:flex;gap:var(--s-4);padding:var(--s-5);background:rgba(255,255,255,0.02);border:1px solid var(--border);border-radius:var(--r-md)}
+  .fp .fpi{width:40px;height:40px;flex:none;border-radius:var(--r-sm);display:grid;place-items:center;color:var(--success);background:var(--success-dim)}
+  .fp .fpi svg{width:22px;height:22px}
+  .fp h4{font-size:var(--t-base);font-weight:700}
+  .fp p{color:var(--text-3);font-size:var(--t-sm);margin-top:2px;line-height:1.5}
+
+  /* ============================================================
+     SERVICES GRID
+     ============================================================ */
+  .grid-cards{display:grid;grid-template-columns:1fr;gap:var(--s-5)}
+  .card{background:var(--surface-1);border:1px solid var(--border);border-radius:var(--r-lg);padding:var(--s-6);
+    transition:border-color .25s var(--ease-out),transform .25s var(--ease-out)}
+  .card:hover{border-color:var(--border-hover);transform:translateY(-3px)}
+  .card .ci{width:46px;height:46px;border-radius:var(--r-sm);display:grid;place-items:center;color:var(--accent);
+    background:var(--accent-dim);border:1px solid var(--accent-line);margin-bottom:var(--s-4)}
+  .card .ci svg{width:24px;height:24px}
+  .card h3{font-size:var(--t-lg);font-weight:700;letter-spacing:-0.01em}
+  .card p{color:var(--text-2);font-size:var(--t-sm);margin-top:var(--s-2);line-height:1.55}
+  .card .note{display:inline-block;margin-top:var(--s-3);font-size:var(--t-xs);color:var(--accent-strong);
+    background:var(--accent-dim);border:1px solid var(--accent-line);padding:2px var(--s-2);border-radius:var(--r-full)}
+
+  /* ============================================================
+     PRICING
+     ============================================================ */
+  .prices{display:grid;grid-template-columns:1fr;gap:var(--s-6);align-items:stretch}
+  .price{position:relative;background:var(--surface-1);border:1px solid var(--border);border-radius:var(--r-xl);
+    padding:var(--s-8) var(--s-7);display:flex;flex-direction:column}
+  .price.feat{background:linear-gradient(180deg,var(--surface-2),var(--surface-1));border-color:var(--accent-line)}
+  .price.feat::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;
+    background:linear-gradient(180deg,var(--accent-line),transparent 55%);
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+  .price .tag{position:absolute;top:var(--s-5);right:var(--s-5);height:26px;padding:0 var(--s-3);border-radius:var(--r-full);
+    background:var(--accent);color:#221700;font-size:var(--t-xs);font-weight:800;letter-spacing:.04em;text-transform:uppercase;display:inline-flex;align-items:center}
+  .price .pt{font-size:var(--t-sm);font-weight:600;color:var(--text-2);text-transform:uppercase;letter-spacing:.06em}
+  .price .amt{font-family:'Archivo',sans-serif;font-weight:800;font-stretch:115%;font-size:clamp(2.4rem,5vw,3rem);
+    letter-spacing:-0.03em;margin:var(--s-4) 0 var(--s-1);line-height:1}
+  .price .amt small{font-size:var(--t-lg);color:var(--text-3);font-weight:600}
+  .price .amt em{font-style:normal;color:var(--accent)}
+  .price .pdesc{color:var(--text-3);font-size:var(--t-sm);min-height:1.5em}
+  .price ul{list-style:none;display:flex;flex-direction:column;gap:var(--s-3);margin:var(--s-6) 0 var(--s-7)}
+  .price li{display:flex;gap:var(--s-3);font-size:var(--t-sm);color:var(--text);align-items:flex-start}
+  .price li svg{width:18px;height:18px;flex:none;color:var(--success);margin-top:2px}
+  .price .btn{margin-top:auto;width:100%}
+  .price-note{margin-top:var(--s-7);display:flex;flex-direction:column;gap:var(--s-3)}
+  .price-note p{display:flex;gap:var(--s-3);align-items:flex-start;color:var(--text-2);font-size:var(--t-sm);
+    background:rgba(255,255,255,0.02);border:1px solid var(--border);border-radius:var(--r-md);padding:var(--s-4) var(--s-5)}
+  .price-note svg{width:18px;height:18px;flex:none;color:var(--accent);margin-top:2px}
+  .price-note b{color:var(--text)}
+
+  /* ============================================================
+     REVIEWS
+     ============================================================ */
+  .reviews{display:grid;grid-template-columns:1fr;gap:var(--s-5)}
+  .review{background:var(--surface-1);border:1px solid var(--border);border-radius:var(--r-lg);padding:var(--s-6);display:flex;flex-direction:column}
+  .stars{display:flex;gap:2px;color:var(--accent);margin-bottom:var(--s-4)}
+  .stars svg{width:16px;height:16px}
+  .review p{color:var(--text);font-size:var(--t-base);line-height:1.6;flex:1}
+  .review .who{display:flex;align-items:center;gap:var(--s-3);margin-top:var(--s-6);padding-top:var(--s-5);border-top:1px solid var(--border)}
+  .review .who .av{width:38px;height:38px;border-radius:50%;flex:none;background:linear-gradient(135deg,#3a3a44,#22222a);
+    display:grid;place-items:center;font-family:'Archivo';font-weight:700;color:var(--text-2);font-size:var(--t-sm)}
+  .review .who .nm{font-weight:700;font-size:var(--t-sm)}
+  .review .who .ct{color:var(--text-3);font-size:var(--t-xs)}
+
+  /* ============================================================
+     FAQ
+     ============================================================ */
+  .faq{max-width:780px;margin:0 auto;display:flex;flex-direction:column;gap:var(--s-3)}
+  .faq details{background:var(--surface-1);border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden;transition:border-color .2s var(--ease-out)}
+  .faq details[open]{border-color:var(--border-hover)}
+  .faq summary{list-style:none;cursor:pointer;padding:var(--s-5) var(--s-6);display:flex;align-items:center;justify-content:space-between;gap:var(--s-4);
+    font-weight:600;font-size:var(--t-base)}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary .pm{width:24px;height:24px;flex:none;display:grid;place-items:center;color:var(--accent);transition:transform .25s var(--ease-out)}
+  .faq details[open] summary .pm{transform:rotate(45deg)}
+  .faq .ans{padding:0 var(--s-6) var(--s-5);color:var(--text-2);font-size:var(--t-sm);line-height:1.65}
+
+  /* ============================================================
+     CONTACT
+     ============================================================ */
+  .contact{position:relative;background:linear-gradient(180deg,var(--surface-2),var(--surface-1));border:1px solid var(--border);
+    border-radius:var(--r-xl);padding:var(--s-10) var(--s-8);overflow:hidden}
+  .contact::before{content:"";position:absolute;top:-40%;right:-10%;width:50%;height:160%;
+    background:radial-gradient(circle,rgba(245,165,36,0.14),transparent 60%)}
+  .contact-grid{position:relative;display:grid;grid-template-columns:1fr;gap:var(--s-9)}
+  .contact h2{margin-top:var(--s-4)}
+  .contact-info{display:flex;flex-direction:column;gap:var(--s-4);margin-top:var(--s-6)}
+  .ci-row{display:flex;align-items:center;gap:var(--s-4);text-decoration:none;color:var(--text);min-width:0}
+  .ci-row .ico{width:44px;height:44px;border-radius:var(--r-sm);flex:none;display:grid;place-items:center;
+    background:rgba(255,255,255,0.03);border:1px solid var(--border);color:var(--accent)}
+  .ci-row .ico svg{width:22px;height:22px}
+  .ci-row .txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .ci-row .k{display:block;color:var(--text-3);font-size:var(--t-xs);text-transform:uppercase;letter-spacing:.05em}
+  .ci-row .v{display:block;font-weight:700;font-size:var(--t-lg);word-break:break-word}
+  .form{background:rgba(0,0,0,0.25);border:1px solid var(--border);border-radius:var(--r-lg);padding:var(--s-6)}
+  .field{margin-bottom:var(--s-5)}
+  .field label{display:block;font-size:var(--t-sm);font-weight:600;margin-bottom:var(--s-2);color:var(--text-2)}
+  .field input,.field textarea{width:100%;height:48px;background:var(--surface-1);border:1px solid var(--border);border-radius:var(--r-md);
+    padding:0 var(--s-4);color:var(--text);font-family:inherit;font-size:var(--t-base);
+    box-shadow:inset 0 1px 2px rgba(0,0,0,0.3);transition:border-color .2s var(--ease-out),box-shadow .2s var(--ease-out)}
+  .field textarea{height:auto;padding:var(--s-3) var(--s-4);min-height:84px;resize:vertical;line-height:1.5}
+  .field input::placeholder,.field textarea::placeholder{color:var(--text-3)}
+  .field input:focus,.field textarea:focus{outline:none;border-color:var(--accent-line);box-shadow:inset 0 1px 2px rgba(0,0,0,0.3),0 0 0 3px var(--accent-dim)}
+  .form .btn{width:100%}
+  .form .hint{margin-top:var(--s-4);text-align:center;color:var(--text-3);font-size:var(--t-xs)}
+
+  /* ============================================================
+     FOOTER
+     ============================================================ */
+  footer{border-top:1px solid var(--border);margin-top:var(--s-12);padding:var(--s-10) 0 var(--s-9)}
+  .foot-top{display:flex;flex-direction:column;gap:var(--s-7);justify-content:space-between}
+  .foot-brand{max-width:340px}
+  .foot-brand p{color:var(--text-3);font-size:var(--t-sm);margin-top:var(--s-4);line-height:1.6}
+  .foot-links{display:flex;gap:var(--s-10);flex-wrap:wrap}
+  .foot-col h5{font-size:var(--t-xs);text-transform:uppercase;letter-spacing:.08em;color:var(--text-3);margin-bottom:var(--s-4)}
+  .foot-col a{display:block;color:var(--text-2);text-decoration:none;font-size:var(--t-sm);margin-bottom:var(--s-3);transition:color .2s var(--ease-out)}
+  .foot-col a:hover{color:var(--text)}
+  .foot-bottom{display:flex;flex-direction:column;gap:var(--s-3);justify-content:space-between;align-items:flex-start;
+    margin-top:var(--s-9);padding-top:var(--s-6);border-top:1px solid var(--border);color:var(--text-3);font-size:var(--t-xs)}
+
+  /* ============================================================
+     ANIMATION
+     ============================================================ */
+  .reveal{opacity:0;transform:translateY(18px);animation:rise .8s var(--ease-out) forwards}
+  .d1{animation-delay:.05s}.d2{animation-delay:.13s}.d3{animation-delay:.21s}.d4{animation-delay:.29s}.d5{animation-delay:.37s}.d6{animation-delay:.48s}
+  .visual.reveal{transform:translateY(24px) scale(.98)}
+  @keyframes rise{to{opacity:1;transform:none}}
+  [data-reveal]{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease-out),transform .7s var(--ease-out)}
+  [data-reveal].in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    .reveal{animation:none;opacity:1;transform:none}
+    [data-reveal]{opacity:1;transform:none;transition:none}
+    .chip .pulse{animation:none}
+    html{scroll-behavior:auto}
+  }
+
+  /* ============================================================
+     RESPONSIVE
+     ============================================================ */
+  @media (min-width:640px){
+    .steps{grid-template-columns:repeat(2,1fr)}
+    .grid-cards{grid-template-columns:repeat(2,1fr)}
+    .reviews{grid-template-columns:repeat(2,1fr)}
+    .stats{grid-template-columns:repeat(4,1fr)}
+  }
+  @media (min-width:980px){
+    .nav-links{display:flex}
+    .nav-phone{display:block;text-align:right}
+    .hero{grid-template-columns:1.05fr 0.95fr;gap:var(--s-9);padding:var(--s-12) 0}
+    .steps{grid-template-columns:repeat(4,1fr)}
+    .grid-cards{grid-template-columns:repeat(3,1fr)}
+    .reviews{grid-template-columns:repeat(3,1fr)}
+    .feature{grid-template-columns:1fr 1fr;padding:var(--s-11) var(--s-10)}
+    .prices{grid-template-columns:1fr 1fr}
+    .contact-grid{grid-template-columns:1fr 1fr;align-items:center}
+    .foot-top{flex-direction:row}
+    .foot-bottom{flex-direction:row;align-items:center}
+    .stat .num{font-size:var(--t-2xl)}
+  }
+  @media (max-width:767px){
+    .feature{padding:var(--s-9) var(--s-6)}
+    .contact{padding:var(--s-9) var(--s-6)}
+  }
+  @media (max-width:639px){
+    .float-badge{left:8px;bottom:24px}
+    .feature .big + p{max-width:none}
+  }
+  @media (max-width:420px){
+    .shell{padding:0 var(--s-4)}
+    .actions .btn{flex:1}
+    .float-badge{left:6px;bottom:18px;padding:var(--s-2) var(--s-3)}
+    .section{padding:var(--s-11) 0}
+    h1{font-size:clamp(2.1rem,8.6vw,3rem)}
+    .nav-cta .btn-sm{padding:0 var(--s-4)}
+  }
+</style>
+</head>
+<body>
+
+  <div class="bg-fx" aria-hidden="true">
+    <div class="glow"></div><div class="glow-2"></div><div class="grid"></div>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="shell">
+    <!-- ========================= NAV ========================= -->
+    <nav>
+      <a class="brand" href="#" aria-label="DeinWagen - на главную">
+        <span class="mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M3 13.5 4.6 9A2 2 0 0 1 6.5 7.6h11A2 2 0 0 1 19.4 9L21 13.5M5 18.5h2M17 18.5h2M3 13.5h18v3.5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-3.5Z" stroke="#221700" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="word">Dein<b>Wagen</b></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#process">Как мы работаем</a></li>
+        <li><a href="#services">Услуги</a></li>
+        <li><a href="#pricing">Цены</a></li>
+        <li><a href="#reviews">Отзывы</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a class="nav-phone" href="tel:+491602473946">+49 160 2473946<span>Звонок и WhatsApp</span></a>
+        <a class="btn btn-primary btn-sm" href="#contact">Связаться</a>
+      </div>
+    </nav>
+
+    <!-- ========================= HERO ========================= -->
+    <section class="hero">
+      <div class="copy">
+        <span class="eyebrow reveal d1"><span class="dot"></span>Автоподбор в Германии 🇩🇪</span>
+        <h1 class="reveal d2">Идеальное авто из Германии - <span class="hl">проверенное</span> до болта</h1>
+        <p class="sub reveal d3">Подбираем и <b>проверяем автомобиль на месте</b>, а при необходимости <b>доставим в Польшу и Чехию</b>. Вы получаете честный отчёт, фото и видео ещё до того, как заплатите за машину.</p>
+        <div class="actions reveal d4">
+          <a class="btn btn-primary" href="#contact">Получить подбор
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#process">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 5.5v13l11-6.5-11-6.5Z" fill="currentColor"/></svg>
+            Как мы работаем
+          </a>
+        </div>
+        <div class="reassure reveal d4">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 2.5 4 6v5.5c0 4.6 3.2 8.4 8 9.5 4.8-1.1 8-4.9 8-9.5V6l-8-3.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m9 12 2 2 4-4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Только частники, без перекупов <i></i> Оплата за результат
+        </div>
+        <div class="stats reveal d5">
+          <div class="stat"><div class="num"><em>850+</em></div><div class="lbl">авто подобрано</div></div>
+          <div class="stat"><div class="num">9 лет</div><div class="lbl">на рынке Германии</div></div>
+          <div class="stat"><div class="num"><em>0</em></div><div class="lbl">скрытых ДТП и скруток</div></div>
+          <div class="stat"><div class="num">4.9★</div><div class="lbl">средняя оценка</div></div>
+        </div>
+      </div>
+
+      <div class="visual reveal d6">
+        <svg class="car-ghost" viewBox="0 0 640 220" fill="none" aria-hidden="true">
+          <path d="M40 150c0-8 4-14 14-16l40-8 50-46c10-9 22-14 36-14h150c20 0 40 8 56 22l44 38 70 12c20 4 30 14 30 30v8c0 8-6 14-14 14h-30" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="170" cy="172" r="34" stroke="currentColor" stroke-width="3"/><circle cx="470" cy="172" r="34" stroke="currentColor" stroke-width="3"/>
+          <path d="M40 172h96M204 172h232M504 172h96" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <div class="report">
+          <div class="report-head">
+            <span class="title">Отчёт о проверке</span>
+            <span class="chip"><span class="pulse"></span>Проверено</span>
+          </div>
+          <div class="car-row">
+            <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3 14 4.4 9.6A2.4 2.4 0 0 1 6.7 8h10.6a2.4 2.4 0 0 1 2.3 1.6L21 14M6 18h2M16 18h2M3 14h18v3.4a.9.9 0 0 1-.9.9H3.9a.9.9 0 0 1-.9-.9V14Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <div><div class="name">BMW 3 Series · 320d</div><div class="meta">2021 · 64 000 км · <b>München</b></div></div>
+          </div>
+          <ul class="checks">
+            <li><span class="tick"><svg viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4 10-11" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Продавец - частное лицо<span>подтв.</span></li>
+            <li><span class="tick"><svg viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4 10-11" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>История по базам (CarVertical)<span>чисто</span></li>
+            <li><span class="tick"><svg viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4 10-11" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Кузов и ЛКП (толщиномер)<span>ОК</span></li>
+            <li><span class="tick"><svg viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4 10-11" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Диагностика двигателя и КПП<span>ОК</span></li>
+            <li><span class="tick"><svg viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4 10-11" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Фото- и видеоотчёт<span>24 файла</span></li>
+          </ul>
+          <div class="score"><span class="l">Оценка состояния</span><span class="v">9.4 <small>/ 10</small></span></div>
+        </div>
+        <div class="float-badge" aria-hidden="true">
+          <span class="av"><svg viewBox="0 0 24 24" fill="none"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM5 20a7 7 0 0 1 14 0" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+          <div class="t">Эксперт уже на месте<small>Осмотр в день обращения</small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================= PROCESS ========================= -->
+    <section class="section" id="process">
+      <div class="sec-head" data-reveal>
+        <span class="eyebrow"><span class="dot"></span>Как мы работаем</span>
+        <h2>Четыре шага от заявки <span class="hl">до ключей</span></h2>
+        <p class="lead">Прозрачный процесс без сюрпризов. Вы видите каждый этап и платите только когда машина действительно ваша.</p>
+      </div>
+      <div class="steps">
+        <div class="step" data-reveal>
+          <div class="n">ШАГ 01</div>
+          <div class="si"><svg viewBox="0 0 24 24" fill="none"><path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16ZM21 21l-4.3-4.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+          <h3>Подбор по критериям</h3>
+          <p>Обсуждаем марку, бюджет и пожелания. Мониторим частные объявления по всей Германии и присылаем подходящие варианты.</p>
+        </div>
+        <div class="step" data-reveal>
+          <div class="n">ШАГ 02</div>
+          <div class="si"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 4 6v5c0 4.5 3.2 8.3 8 9.5 4.8-1.2 8-5 8-9.5V6l-8-3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m9 12 2 2 4-4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h3>Осмотр и проверка на месте</h3>
+          <p>Выезжаем к продавцу: диагностика, толщиномер, история по базам и юридическая чистота. Никаких «котов в мешке».</p>
+        </div>
+        <div class="step" data-reveal>
+          <div class="n">ШАГ 03</div>
+          <div class="si"><svg viewBox="0 0 24 24" fill="none"><path d="M4 6a2 2 0 0 1 2-2h8l6 6v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 4v6h6M8 14h8M8 17h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+          <h3>Честный отчёт</h3>
+          <p>Получаете подробный отчёт с фото и видео ещё до оплаты. Решение принимаете спокойно, без давления продавца.</p>
+        </div>
+        <div class="step" data-reveal>
+          <div class="n">ШАГ 04</div>
+          <div class="si"><svg viewBox="0 0 24 24" fill="none"><path d="M3 14 4.4 9.6A2.4 2.4 0 0 1 6.7 8h10.6a2.4 2.4 0 0 1 2.3 1.6L21 14M6 18h2M16 18h2M3 14h18v3.4a.9.9 0 0 1-.9.9H3.9a.9.9 0 0 1-.9-.9V14Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h3>Доставка в ЕС</h3>
+          <p>При необходимости доставим авто в Польшу или Чехию - а также в соседние с Германией страны ЕС. Поможем с оформлением.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================= PRIVATE-ONLY ========================= -->
+    <section class="section" id="trust">
+      <div class="feature" data-reveal>
+        <div>
+          <span class="eyebrow"><span class="dot"></span>Наш принцип</span>
+          <div class="big" style="margin-top:var(--s-5)">Покупаем <span class="hl">только у частных лиц.</span> Никаких перекупов и площадок.</div>
+          <p>Перекупщики маскируют пробег, аварии и проблемные истории. Мы работаем напрямую с владельцами - там, где машину знают, а не «готовят к продаже». Так вы получаете реальное состояние и честную цену.</p>
+        </div>
+        <div class="feature-points">
+          <div class="fp">
+            <span class="fpi"><svg viewBox="0 0 24 24" fill="none"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM5 20a7 7 0 0 1 14 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            <div><h4>Прямой контакт с владельцем</h4><p>Знаем, кто и как эксплуатировал авто, и можем задать любые вопросы.</p></div>
+          </div>
+          <div class="fp">
+            <span class="fpi"><svg viewBox="0 0 24 24" fill="none"><path d="M4 6a2 2 0 0 1 2-2h8l6 6v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 4v6h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            <div><h4>Реальная история обслуживания</h4><p>Сервисная книжка и чеки на руках у хозяина, а не «потеряны».</p></div>
+          </div>
+          <div class="fp">
+            <span class="fpi"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            <div><h4>Честная цена без накруток</h4><p>Платите за машину, а не за маржу перекупа поверх рыночной стоимости.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================= SERVICES ========================= -->
+    <section class="section" id="services">
+      <div class="sec-head" data-reveal>
+        <span class="eyebrow"><span class="dot"></span>Что входит</span>
+        <h2>Полный цикл - <span class="hl">от поиска до растаможки</span></h2>
+        <p class="lead">Берём на себя всё, что отделяет вас от готового к эксплуатации автомобиля.</p>
+      </div>
+      <div class="grid-cards">
+        <div class="card" data-reveal>
+          <div class="ci"><svg viewBox="0 0 24 24" fill="none"><path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16ZM21 21l-4.3-4.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+          <h3>Подбор автомобиля</h3>
+          <p>Поиск под ваш бюджет и задачи среди частных объявлений по всей Германии.</p>
+        </div>
+        <div class="card" data-reveal>
+          <div class="ci"><svg viewBox="0 0 24 24" fill="none"><path d="M4 6a2 2 0 0 1 2-2h8l6 6v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 4v6h6M8 13h8M8 16h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+          <h3>Проверка по базам</h3>
+          <p>CarVertical и официальные источники: пробег, ДТП, аресты и юридическая чистота.</p>
+        </div>
+        <div class="card" data-reveal>
+          <div class="ci"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 4 6v5c0 4.5 3.2 8.3 8 9.5 4.8-1.2 8-5 8-9.5V6l-8-3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m9 12 2 2 4-4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+          <h3>Осмотр и диагностика</h3>
+          <p>Выезд к продавцу, толщиномер кузова, компьютерная диагностика двигателя и КПП.</p>
+        </div>
+        <div class="card" data-reveal>
+          <div class="ci"><svg viewBox="0 0 24 24" fill="none"><path d="M3 7a2 2 0 0 1 2-2h2l1.5-2h7L19 5h0a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.4" stroke="currentColor" stroke-width="1.8"/></svg></div>
+          <h3>Фото- и видеоотчёт</h3>
+          <p>Подробный материал до оплаты - вы видите машину так, будто стоите рядом с ней.</p>
+        </div>
+        <div class="card" data-reveal>
+          <div class="ci"><svg viewBox="0 0 24 24" fill="none"><path d="M3 14 4.4 9.6A2.4 2.4 0 0 1 6.7 8h10.6a2.4 2.4 0 0 1 2.3 1.6L21 14M6 18h2M16 18h2M3 14h18v3.4a.9.9 0 0 1-.9.9H3.9a.9.9 0 0 1-.9-.9V14Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h3>Доставка по ЕС</h3>
+          <p>Привезём в Польшу, Чехию и соседние с Германией страны Евросоюза.</p>
+        </div>
+        <div class="card" data-reveal>
+          <div class="ci"><svg viewBox="0 0 24 24" fill="none"><path d="M8 7h8M8 11h8M8 15h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M5 3h11l3 3v15a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+          <h3>Помощь с оформлением</h3>
+          <p>Подскажем по документам, договору и постановке на учёт.</p>
+          <span class="note">Консультация и сопровождение</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================= PRICING ========================= -->
+    <section class="section" id="pricing">
+      <div class="sec-head center" data-reveal>
+        <span class="eyebrow"><span class="dot"></span>Цены</span>
+        <h2>Понятная стоимость <span class="hl">без скрытых платежей</span></h2>
+        <p class="lead" style="margin:0 auto">Оплата за результат - за конкретную проверенную машину, которая вам подходит.</p>
+      </div>
+      <div class="prices">
+        <div class="price feat" data-reveal>
+          <span class="tag">Популярно</span>
+          <div class="pt">Под ключ · Польша и Чехия</div>
+          <div class="amt"><em>500&nbsp;€</em></div>
+          <div class="pdesc">Подбор, проверка и доставка до места</div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4 10-11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Подбор у частных продавцов</li>
+            <li><svg viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4 10-11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Осмотр, диагностика и проверка по базам</li>
+            <li><svg viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4 10-11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Фото- и видеоотчёт до оплаты</li>
+            <li><svg viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4 10-11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Доставка в Польшу или Чехию</li>
+            <li><svg viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4 10-11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Консультация по оформлению</li>
+          </ul>
+          <a class="btn btn-primary" href="#contact">Оставить заявку</a>
+        </div>
+        <div class="price" data-reveal>
+          <div class="pt">Подбор по Германии</div>
+          <div class="amt">Договорная</div>
+          <div class="pdesc">Передача автомобиля в Германии</div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4 10-11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Подбор у частных продавцов</li>
+            <li><svg viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4 10-11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Осмотр, диагностика и проверка по базам</li>
+            <li><svg viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4 10-11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Фото- и видеоотчёт до оплаты</li>
+            <li><svg viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4 10-11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Стоимость зависит от задачи и региона</li>
+          </ul>
+          <a class="btn btn-ghost" href="#contact">Обсудить цену</a>
+        </div>
+      </div>
+      <div class="price-note" data-reveal>
+        <p><svg viewBox="0 0 24 24" fill="none"><path d="M3 14 4.4 9.6A2.4 2.4 0 0 1 6.7 8h10.6a2.4 2.4 0 0 1 2.3 1.6L21 14M3 14h18v3.4a.9.9 0 0 1-.9.9H3.9a.9.9 0 0 1-.9-.9V14Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Доставка по ЕС.</b> Помимо Польши и Чехии возим в ближайшие к Германии страны Евросоюза - стоимость рассчитываем индивидуально под маршрут.</span></p>
+        <p><svg viewBox="0 0 24 24" fill="none"><path d="M8 7h8M8 11h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M5 3h11l3 3v15a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span><b>Помощь с оформлением</b> - это консультация и сопровождение по документам и постановке на учёт, а не отдельная гарантированная услуга.</span></p>
+      </div>
+    </section>
+
+    <!-- ========================= REVIEWS ========================= -->
+    <section class="section" id="reviews">
+      <div class="sec-head" data-reveal>
+        <span class="eyebrow"><span class="dot"></span>Отзывы</span>
+        <h2>Клиенты <span class="hl">уже ездят</span> на проверенных авто</h2>
+        <p class="lead">Несколько историй людей, которые получили честную машину из Германии без поездок и рисков.</p>
+      </div>
+      <div class="reviews">
+        <div class="review" data-reveal>
+          <div class="stars" aria-label="5 из 5">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.7 5.9 20.4l1.4-6.8L2.2 9l6.9-.7L12 2Z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.7 5.9 20.4l1.4-6.8L2.2 9l6.9-.7L12 2Z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.7 5.9 20.4l1.4-6.8L2.2 9l6.9-.7L12 2Z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.7 5.9 20.4l1.4-6.8L2.2 9l6.9-.7L12 2Z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.7 5.9 20.4l1.4-6.8L2.2 9l6.9-.7L12 2Z"/></svg>
+          </div>
+          <p>Боялся брать машину вслепую. Прислали видео с осмотром, показали все мелочи - и честно отговорили от первого варианта. Второй привезли в Краков, всё как в отчёте.</p>
+          <div class="who"><span class="av">АК</span><div><div class="nm">Андрей К.</div><div class="ct">Краков, Польша · Audi A4</div></div></div>
+        </div>
+        <div class="review" data-reveal>
+          <div class="stars" aria-label="5 из 5">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.7 5.9 20.4l1.4-6.8L2.2 9l6.9-.7L12 2Z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.7 5.9 20.4l1.4-6.8L2.2 9l6.9-.7L12 2Z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.7 5.9 20.4l1.4-6.8L2.2 9l6.9-.7L12 2Z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.7 5.9 20.4l1.4-6.8L2.2 9l6.9-.7L12 2Z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.7 5.9 20.4l1.4-6.8L2.2 9l6.9-.7L12 2Z"/></svg>
+          </div>
+          <p>Понравилось, что работают только с хозяевами. Никаких перекупов, цена адекватная. По документам всё подсказали, поставил на учёт без проблем.</p>
+          <div class="who"><span class="av">МС</span><div><div class="nm">Марта С.</div><div class="ct">Прага, Чехия · VW Passat</div></div></div>
+        </div>
+        <div class="review" data-reveal>
+          <div class="stars" aria-label="5 из 5">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.7 5.9 20.4l1.4-6.8L2.2 9l6.9-.7L12 2Z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.7 5.9 20.4l1.4-6.8L2.2 9l6.9-.7L12 2Z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.7 5.9 20.4l1.4-6.8L2.2 9l6.9-.7L12 2Z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.7 5.9 20.4l1.4-6.8L2.2 9l6.9-.7L12 2Z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.7 5.9 20.4l1.4-6.8L2.2 9l6.9-.7L12 2Z"/></svg>
+          </div>
+          <p>Искал конкретную комплектацию, думал займёт месяцы. Нашли за две недели у частника под Мюнхеном, пригнали к границе. Рекомендую.</p>
+          <div class="who"><span class="av">ДП</span><div><div class="nm">Дмитрий П.</div><div class="ct">Вроцлав, Польша · BMW X3</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================= FAQ ========================= -->
+    <section class="section" id="faq">
+      <div class="sec-head center" data-reveal>
+        <span class="eyebrow"><span class="dot"></span>Частые вопросы</span>
+        <h2>Коротко о <span class="hl">главном</span></h2>
+      </div>
+      <div class="faq" data-reveal>
+        <details open>
+          <summary>Почему вы покупаете только у частных лиц?<span class="pm"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></summary>
+          <div class="ans">Перекупщики и площадки часто скрывают реальное состояние: подкрашивают пробег, маскируют последствия ДТП, «теряют» сервисную историю. У частного владельца машину можно увидеть в реальной эксплуатации и задать прямые вопросы - это честнее и выгоднее по цене.</div>
+        </details>
+        <details>
+          <summary>Что входит в проверку автомобиля?<span class="pm"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></summary>
+          <div class="ans">Выезд к продавцу, осмотр кузова толщиномером, компьютерная диагностика двигателя и коробки, проверка истории по базам (включая CarVertical) и юридической чистоты. Всё фиксируем в фото- и видеоотчёте, который вы получаете до оплаты.</div>
+        </details>
+        <details>
+          <summary>Сколько стоит и за что я плачу?<span class="pm"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></summary>
+          <div class="ans">Подбор с доставкой в Польшу или Чехию - 500 €. Подбор по Германии (передача авто на месте) - по договорённости. Доставка в другие соседние с Германией страны ЕС рассчитывается индивидуально под маршрут. Оплата за результат - за конкретную подходящую вам машину.</div>
+        </details>
+        <details>
+          <summary>Помогаете ли с оформлением и постановкой на учёт?<span class="pm"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></summary>
+          <div class="ans">Да - в формате консультации и сопровождения. Подскажем по договору, документам и шагам постановки на учёт в вашей стране. Это помощь и информационная поддержка, а не отдельная гарантированная услуга «под ключ».</div>
+        </details>
+        <details>
+          <summary>А если подходящая машина так и не нашлась?<span class="pm"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></summary>
+          <div class="ans">Мы работаем на результат и не торопимся «впихнуть» первый вариант. Если по итогам осмотра авто не дотягивает - честно об этом говорим и ищем дальше. Условия по конкретной ситуации обсуждаем заранее, до старта.</div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ========================= CONTACT ========================= -->
+    <section class="section" id="contact">
+      <div class="contact" data-reveal>
+        <div class="contact-grid">
+          <div>
+            <span class="eyebrow"><span class="dot"></span>Заявка на подбор</span>
+            <h2>Расскажите, <span class="hl">какое авто ищете</span></h2>
+            <p class="lead">Ответим в течение дня, бесплатно сориентируем по срокам и стоимости. Можно просто написать в WhatsApp.</p>
+            <div class="contact-info">
+              <a class="ci-row" href="tel:+491602473946">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 5 5L17 13l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+                <span class="txt"><span class="k">Телефон и WhatsApp</span><span class="v">+49 160 2473946</span></span>
+              </a>
+              <a class="ci-row" href="https://wa.me/491602473946" target="_blank" rel="noopener">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 9c0 4 2 6 6 6 .6 0 1-.6 1-1l-2-1-1 1c-1-.4-1.6-1-2-2l1-1-1-2c-.4 0-1 .4-1 1Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></span>
+                <span class="txt"><span class="k">Написать в мессенджер</span><span class="v">WhatsApp</span></span>
+              </a>
+            </div>
+          </div>
+
+          <div class="form">
+            <div class="field">
+              <label for="f-name">Как вас зовут</label>
+              <input id="f-name" type="text" placeholder="Имя" autocomplete="name">
+            </div>
+            <div class="field">
+              <label for="f-contact">Телефон или Telegram</label>
+              <input id="f-contact" type="text" placeholder="+48 ... или @username">
+            </div>
+            <div class="field">
+              <label for="f-car">Какое авто и бюджет</label>
+              <textarea id="f-car" placeholder="Например: BMW 3 серии, до 20 000 €, доставка в Краков"></textarea>
+            </div>
+            <a class="btn btn-wa" id="sendWa" href="https://wa.me/491602473946" target="_blank" rel="noopener">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+              Отправить в WhatsApp
+            </a>
+            <p class="hint">Нажимая, вы открываете WhatsApp с готовым сообщением. Ничего не отправится автоматически.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ========================= FOOTER ========================= -->
+  <footer>
+    <div class="shell">
+      <div class="foot-top">
+        <div class="foot-brand">
+          <a class="brand" href="#">
+            <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3 13.5 4.6 9A2 2 0 0 1 6.5 7.6h11A2 2 0 0 1 19.4 9L21 13.5M5 18.5h2M17 18.5h2M3 13.5h18v3.5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-3.5Z" stroke="#221700" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="word">Dein<b>Wagen</b></span>
+          </a>
+          <p>Автоподбор в Германии: подбор у частных лиц, проверка на месте и доставка в Польшу, Чехию и соседние страны ЕС.</p>
+        </div>
+        <div class="foot-links">
+          <div class="foot-col">
+            <h5>Навигация</h5>
+            <a href="#process">Как мы работаем</a>
+            <a href="#services">Услуги</a>
+            <a href="#pricing">Цены</a>
+            <a href="#reviews">Отзывы</a>
+            <a href="#faq">Вопросы</a>
+          </div>
+          <div class="foot-col">
+            <h5>Контакты</h5>
+            <a href="tel:+491602473946">+49 160 2473946</a>
+            <a href="https://wa.me/491602473946" target="_blank" rel="noopener">WhatsApp</a>
+            <a href="#contact">Оставить заявку</a>
+          </div>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© 2026 DeinWagen. Автоподбор в Германии.</span>
+        <span>Покупаем только у частных лиц · Оплата за результат</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    (function(){
+      var els = document.querySelectorAll('[data-reveal]');
+      if(!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches){
+        els.forEach(function(e){e.classList.add('in')});return;
+      }
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}
+        });
+      },{threshold:0.12,rootMargin:'0px 0px -8% 0px'});
+      els.forEach(function(e){io.observe(e)});
+      // stagger siblings inside grids
+      document.querySelectorAll('.steps,.grid-cards,.reviews,.feature-points').forEach(function(grid){
+        Array.prototype.forEach.call(grid.children,function(child,i){
+          if(child.hasAttribute('data-reveal')) child.style.transitionDelay=(i*70)+'ms';
+        });
+      });
+    })();
+
+    // Prefill WhatsApp from form
+    (function(){
+      var btn=document.getElementById('sendWa');
+      if(!btn) return;
+      btn.addEventListener('click',function(){
+        var n=(document.getElementById('f-name').value||'').trim();
+        var c=(document.getElementById('f-contact').value||'').trim();
+        var car=(document.getElementById('f-car').value||'').trim();
+        var msg='Здравствуйте! Хочу подобрать авто из Германии.';
+        if(n) msg+='\nИмя: '+n;
+        if(c) msg+='\nКонтакт: '+c;
+        if(car) msg+='\nЗапрос: '+car;
+        btn.setAttribute('href','https://wa.me/491602473946?text='+encodeURIComponent(msg));
+      });
+    })();
+  </script>
+</body>
+</html>
